@@ -14,7 +14,7 @@ All three minimize the mean squared error plus a penalty on the weights. The int
 | Lasso | `l1 * sum(abs(w))` | `l1 * sign(w)` (subgradient) |
 | ElasticNet | `alpha * l1_ratio * sum(abs(w)) + alpha/2 * (1 - l1_ratio) * sum(w^2)` | `alpha * l1_ratio * sign(w) + alpha * (1 - l1_ratio) * w` |
 
-The ElasticNet parametrization (`alpha`, `l1_ratio`) follows the one in scikit-learn.
+The ElasticNet parametrization (`alpha`, `l1_ratio`) follows the one in scikit-learn. Like scikit-learn, ElasticNet uses half of the mean squared error (`MSE / 2`), so its loss and gradient are on a different scale from Ridge and Lasso.
 
 ## Training
 
@@ -44,3 +44,8 @@ y_pred = model.predict(X)
 ## Requirements
 
 numpy, matplotlib
+
+## Authorship
+
+All code in this repository was written by me, Mahan Keramati, without
+the help of AI tools.
